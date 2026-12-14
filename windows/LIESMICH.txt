@@ -1,0 +1,87 @@
+ATtiny2313 unter Windows 11 mit dem Arduino Uno flashen
+=======================================================
+
+(English version: README.txt)
+
+Es muss nichts installiert werden (keine Arduino IDE). Den ganzen Ordner
+z. B. nach C:\DiSEqC kopieren.
+
+In den Ordner gehören:
+
+  avrdude.exe / avrdude.conf   Programmier-Software, aus dem Windows-x64-Paket von
+                               https://github.com/avrdudes/avrdude/releases
+  ArduinoISP.hex               Programm für den Arduino Uno (macht ihn zum Programmer)
+  diseqc-attiny2313.hex        Programm für den ATtiny2313
+  diseqc-attiny4313.hex        Programm für den ATtiny4313
+                               (alle .hex-Dateien liegen im Paket diseqc-windows-*.zip
+                               aus den GitHub-Releases des Projekts)
+  1_ … 4_ … .bat               die vier Schritte, per Doppelklick starten
+
+Jedes Skript zeigt die vorhandenen COM-Ports an und fragt nach dem Port des
+Arduino (z. B. COM3). Der Port wird gemerkt, danach reicht Enter.
+Windows 11 erkennt den Uno ohne Treiber, er erscheint im Geräte-Manager
+unter "Anschlüsse (COM & LPT)".
+
+Falls Windows beim ersten Start "Der Computer wurde durch Windows geschützt"
+meldet: "Weitere Informationen" -> "Trotzdem ausführen".
+
+
+Ablauf
+------
+
+1_Uno_load_ArduinoISP.bat   (einmalig)
+    Lädt ArduinoISP auf den Uno. Der 10-µF-Elko zwischen RESET und GND
+    darf dabei NOCH NICHT gesteckt sein.
+    Danach: Elko stecken (+ an RESET, − an GND).
+
+2_ATtiny_check.bat
+    Testet die Verbindung zum ATtiny. Erwartet:
+        device signature = 0x1e910a   (ATtiny2313)
+    Low Fuse 0x64 = Werkszustand, 0xfd = schon eingestellt.
+
+3_ATtiny_set_fuses.bat   (einmal pro Chip)
+    Stellt den Chip auf den 4-MHz-Quarz um.
+    VORHER Quarz und beide 22-pF-Kondensatoren einbauen!
+
+4_ATtiny_flash.bat
+    Schreibt die Firmware (diseqc-attiny2313.hex) in den ATtiny und prüft sie.
+
+Für weitere Chips: nur 2, 3 und 4 wiederholen.
+
+
+Häufige Fehler
+--------------
+
+"can't open device" / "cannot open port"
+    Falscher COM-Port, oder ein anderes Programm (Arduino IDE, Serieller
+    Monitor) hat den Port offen.
+
+Schritt 1: "not in sync" / "programmer is not responding"
+    10-µF-Elko noch gesteckt -> entfernen und neu versuchen.
+
+Schritt 2-4: "not in sync" / "programmer is not responding"
+    10-µF-Elko fehlt oder falsch herum, oder Schritt 1 nicht gemacht.
+
+"device signature = 0x000000" oder "0xffffff"
+    Verkabelung prüfen (D10->Pin 1, D11->Pin 17, D12->Pin 18, D13->Pin 19,
+    5V->Pin 20, GND->Pin 10). Nach Schritt 3 auch Quarz/Kondensatoren prüfen.
+
+ATtiny4313 statt 2313: in _settings.bat "set MCU=t2313" in "set MCU=t4313"
+ändern (Signatur ist dann 0x1e920d). Schritt 4 nimmt dann automatisch
+diseqc-attiny4313.hex.
+
+Taster am fertigen Gerät
+------------------------
+
+Ost, West, Stopp, Referenz (Gehe zu 0) wie gewohnt.
+Stopp 3 Sekunden gedrückt halten: schaltet zusätzlich die im Motor
+gespeicherten Endlagen ab (Befehl "Limits Off"). Nötig, wenn der Motor
+in eine Richtung nicht über einen bestimmten Punkt hinaus fährt.
+
+
+Lizenzen
+--------
+
+ArduinoISP.hex ist Fremdsoftware (ArduinoISP-Sketch von Randall Bohn, BSD-Lizenz;
+Arduino-AVR-Core, LGPL 2.1) und fällt nicht unter die MIT-Lizenz dieses Projekts.
+Einzelheiten und Quelltext-Links: NOTICE.txt, Lizenztexte im Ordner licenses.

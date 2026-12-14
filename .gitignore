@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+
+# Build output (prebuilt .hex files are published as GitHub release assets)
+*.elf
+*.hex
+/test/test_diseqc
+/dist/
+
+# Windows tools: download from https://github.com/avrdudes/avrdude/releases
+/windows/avrdude.exe
+/windows/avrdude.conf
+/windows/port.txt
+
+# Downloaded by ArduinoISP/build.sh
+/ArduinoISP/ArduinoISP.ino

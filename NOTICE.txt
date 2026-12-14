@@ -1,0 +1,75 @@
+Third-party notices
+===================
+
+The source code in this repository is licensed under the MIT License (see LICENSE).
+The prebuilt binaries in the releases also contain third-party code under other
+licenses. The full license texts are in the licenses/ folder.
+
+
+diseqc-attiny2313.hex, diseqc-attiny4313.hex
+--------------------------------------------
+
+Firmware for the ATtiny, built from diseqc.c (MIT License).
+
+Contains startup code and library functions from AVR-LibC.
+  License:  Modified BSD License, see licenses/avr-libc.txt
+  Source:   https://github.com/avrdudes/avr-libc
+
+
+ArduinoISP.hex
+--------------
+
+Turns an Arduino Uno into an ISP programmer. It is NOT covered by the MIT License
+of this project. It is built by ArduinoISP/build.sh from the following parts:
+
+1. ArduinoISP sketch
+   Copyright (c) 2008-2011 Randall Bohn
+   License:  BSD License (https://opensource.org/licenses/bsd-license.php)
+   Source:   https://github.com/arduino/arduino-examples/blob/58cf44a15a18560087ac18fc23238e437867dac9/examples/11.ArduinoISP/ArduinoISP/ArduinoISP.ino
+
+2. Arduino AVR core 1.8.8 (cores/arduino) and SPI library
+   Copyright (c) the Arduino contributors, see the individual source files
+   License:  GNU Lesser General Public License 2.1, see licenses/LGPL-2.1.txt
+   Source:   https://github.com/arduino/ArduinoCore-avr/tree/1.8.8
+
+3. AVR-LibC
+   License:  Modified BSD License, see licenses/avr-libc.txt
+
+4. ArduinoISP/sketch.cpp (wrapper of this project, MIT License)
+
+The Arduino AVR core is statically linked. As required by the LGPL, you may
+modify the core and rebuild or relink ArduinoISP.hex: all sources are public
+(links above) and ArduinoISP/build.sh in this repository contains the complete
+build procedure.
+
+The ArduinoISP sketch is distributed under the following terms:
+
+  Copyright (c) 2008-2011 Randall Bohn
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+
+Trademarks
+----------
+
+DiSEqC is a trademark of Eutelsat. Arduino is a trademark of Arduino SA.
